@@ -33,7 +33,7 @@ class FilenameFilter extends RecursiveRegexIterator {
 		parent::__construct($it, $regex);
 	}
 
-	function accept() {
+	function accept(): bool {
 		return (!$this->isFile() || preg_match($this->regex, $this->getFilename()));
 	}
 }
